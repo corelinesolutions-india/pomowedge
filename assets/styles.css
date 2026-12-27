@@ -51,7 +51,7 @@
   --cta: #0F5C4D;
   --cta-hover: #0B483C;
   --ink: #18201E;
-  --ink-muted: #43504C;
+  --ink-muted: #37433F;
   --line: #B8C3BF;
   --focus-ring: #0F5C4D;
   --danger: #A62614;
@@ -510,7 +510,7 @@ a:hover {
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.06em;
-  color: var(--wedge-focus);
+  color: #982713;
 }
 
 .phase-badge.is-break {
@@ -865,4 +865,33 @@ a:hover {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
   }
+}
+
+/* Prioritize the running instrument over setup on single-column screens. */
+@media (max-width: 959px) {
+  .bench-grid {
+    gap: 12px;
+    reading-flow: grid-rows;
+  }
+  .control-col, .hero-head { display: contents; }
+  .hero-head h1 { order: -3; margin: 0; font-size: 24px; }
+  .chip-row:has(#btn-start) { order: -2; }
+  .dial-col { order: -1; }
+  .hero-sub { font-size: 16px; }
+  .chip-row { margin-bottom: 0; }
+  .chip-row:has(#btn-start) button {
+    flex: 1 0 auto;
+    min-height: 48px;
+    padding-inline: 8px;
+  }
+  .bezel-brand { display: none; }
+  .bezel-top { justify-content: center; margin-bottom: 4px; }
+  .bezel-footer { margin-top: 4px; }
+  .dial-stage { max-width: clamp(240px, 42svh, 340px); }
+  .dial-hub { width: 46%; height: 46%; }
+  .clock-readout { font-size: clamp(30px, 4.8svh, 36px); }
+}
+@media (max-width: 360px) {
+  .hero-head h1 { font-size: 22px; }
+  .chip-row:has(#btn-start) button { font-size: 14px; padding-inline: 6px; }
 }

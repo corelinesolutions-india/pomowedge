@@ -90,3 +90,6 @@
 ## 6. Signature Element & Uniqueness Review
 - **Signature Element:** The Braun / Time-Timer obsidian bezel holding a warm alabaster recessed dial with a smooth sweeping Swiss signal-vermilion SVG sector wedge (switching to spruce-teal during breaks), calibrated 5-minute ticks, and Rubik 700 tabular countdown numerals.
 - **Uniqueness Check vs Portfolio (#1–#13):** Distinct concrete-mist + obsidian-graphite + alabaster + signal-vermilion + spruce-teal palette, distinct Rubik + Manrope pairing, and distinct circular hardware dial instrument. Zero overlap with Clackdeck (powder-blue keycap deck), Folioplaten (olive-enamel platen), Stubquill (periwinkle carbonless pad), Trimjaw (rose-grey tape deck), or Rosterdraw (classroom timer).
+
+## Mobile dial revision
+Keep the desktop bench at 960px and wider. On phones show heading, actions, instrument, then setup. Keep the live SVG and phase tabs together. Darken label inks independently of the vermilion wedge.
