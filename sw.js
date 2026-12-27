@@ -1,4 +1,4 @@
-const CACHE_NAME = "pomowedge-v3-20261227";
+const CACHE_NAME = "pomowedge-v4-20261228";
 const PRECACHE = [
   "/",
   "/study-timer",

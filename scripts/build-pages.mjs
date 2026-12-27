@@ -79,7 +79,7 @@ const TOOL_PAGES = [
     subtitle: "50 minutes on, 10 minutes off, and a 25-minute long break after four rounds.",
     config: { focusMin: 50, shortMin: 10, longMin: 25, rounds: 4, sound: "off", chime: true, autoAdvance: false, singleMode: false },
     aeoHeading: "When to Use the 50/10 Pomodoro Cadence",
-    aeoAnswer: "The 50/10 Pomodoro method doubles the classic 25/5 cycle into 50 minutes of uninterrupted focus followed by a 10-minute break and a 25-minute long break after four rounds. Developers, writers, and exam-prep students prefer 50/10 because it matches a full 60-minute hour on the clock while preventing mid-thought interruptions.",
+    aeoAnswer: "Choose the 50/10 Pomodoro timer when a task takes several minutes to set up, such as loading a dataset or reviewing a draft. Work for 50 minutes, then take a 10-minute break. After the fourth focus session, Pomowedge gives you a longer break of 25 minutes. Start each phase when you are ready.",
     related: ["/study-timer", "/deep-work-timer", "/", "/work-break-timer"],
     faqs: [
       { q: "How many rounds are in a full 50/10 Pomodoro block?", a: "Four 50/10 rounds total four exact hours (200 focus minutes plus 40 break minutes), ending with a 25-minute long recovery break." },
@@ -97,7 +97,7 @@ const TOOL_PAGES = [
     subtitle: "Single 25-minute visual wedge countdown with gentle acoustic chime at zero.",
     config: { focusMin: 25, shortMin: 5, longMin: 15, rounds: 1, sound: "off", chime: true, autoAdvance: false, singleMode: true },
     aeoHeading: "How a Single 25-Minute Visual Countdown Helps",
-    aeoAnswer: "A single 25-minute visual timer gives you one clean, finite sprint without committing to a multi-hour schedule. Seeing a 25-minute vermilion wedge shrink toward zero makes the remaining time concrete at a glance—ideal for starting a dreaded task, clearing an inbox, or running a quick writing or coding sprint.",
+    aeoAnswer: "Use the 25-minute timer for one task with a clear stopping point, such as proofreading a page or sorting one folder. Press Start focus and watch the colored wedge shrink as time passes. When the countdown ends, the timer returns to 25 minutes and waits for you to start again without scheduling a break.",
     related: ["/online-countdown-timer", "/", "/adhd-focus-timer", "/focus-timer"],
     faqs: [
       { q: "Does this 25-minute timer stop cleanly at 00:00?", a: "Yes. This route starts in single-countdown mode: when 25 minutes finish, it rings the gentle two-tone desk chime, logs your 25 focus minutes, and resets cleanly." },
@@ -133,11 +133,11 @@ const TOOL_PAGES = [
     subtitle: "Ultradian 90-minute deep work blocks with 20-minute recovery breaks on a 90m dial.",
     config: { focusMin: 90, shortMin: 20, longMin: 30, rounds: 2, sound: "off", chime: true, autoAdvance: false, singleMode: false },
     aeoHeading: "How Ultradian 90-Minute Deep Work Blocks Operate",
-    aeoAnswer: "Human alertness naturally cycles in roughly 90-minute ultradian rhythms followed by a 20-minute restorative dip. Pomowedge automatically recalibrates its visual dial to a 90-minute scale for deep coding, architecture, research, and long-form writing—giving you two 90/20 blocks for three hours of peak cognitive output without premature interruptions.",
+    aeoAnswer: "The deep work timer pairs two 90-minute focus sessions with a 20-minute break between them. The dial shows the entire session on a single scale. For a writing project, use the first session to draft a section and the second to revise it. After the second session, the timer offers a 30-minute break.",
     related: ["/50-10-pomodoro", "/focus-timer", "/study-timer", "/pomodoro-with-ambient-sound"],
     faqs: [
       { q: "How does the visual wedge display 90 minutes on a circular dial?", a: "When a phase exceeds 60 minutes, Pomowedge automatically expands the dial calibration to a 90-minute scale so the vermilion wedge sweeps smoothly from a full circle back to zero." },
-      { q: "Why are there 2 rounds in the 90/20 ultradian preset?", a: "Two 90-minute blocks deliver three full hours of deep work—widely considered the sustainable daily ceiling for high-intensity creative or technical output." },
+      { q: "Why are there 2 rounds in the 90/20 ultradian preset?", a: "Two sessions give you three hours of work time. You can split a project into two stages and take a 20-minute break between them." },
       { q: "What should I do during the 20-minute ultradian break?", a: "Step away from screens, hydrate, stretch, or take a short walk. The spruce-teal break wedge shows how much recovery time remains before your second block." },
       { q: "Can I share my 90/20 deep work setup with teammates?", a: "Yes. Click Share setup to copy a bookmarkable #s= link that opens directly to your exact 90/20 cadence and sound preference." }
     ]
@@ -151,7 +151,7 @@ const TOOL_PAGES = [
     subtitle: "25/5 Pomodoro dial paired with pure Web Audio brown noise and soft rain.",
     config: { focusMin: 25, shortMin: 5, longMin: 15, rounds: 4, sound: "brown", chime: true, autoAdvance: false, singleMode: false },
     aeoHeading: "Pure Browser Brown Noise and Soft Rain — Zero Streaming",
-    aeoAnswer: "Instead of streaming heavy audio files or YouTube tabs that drain battery and break offline, Pomowedge synthesizes continuous Brown Noise and Soft Rain mathematically inside your browser's Web Audio API. Switch between Off, Brown noise, and Soft rain with one tap while your 25/5 visual wedge counts down smoothly.",
+    aeoAnswer: "Pomowedge generates brown noise and soft rain in your browser without streaming audio files. This timer starts with brown noise selected for a 25-minute focus session. Press Start focus to hear it, then switch to Soft rain or the mute option. The chime has its own control, so you can keep the ending signal.",
     related: ["/adhd-focus-timer", "/", "/study-timer", "/deep-work-timer"],
     faqs: [
       { q: "How does Pomowedge generate Brown Noise and Soft Rain with zero audio files?", a: "It builds a 4-second procedural AudioBuffer in JavaScript and shapes it through low-pass (380 Hz for brown noise) or band-pass (1100 Hz for soft rain) Web Audio filters." },
@@ -169,7 +169,7 @@ const TOOL_PAGES = [
     subtitle: "10-minute visual wedge countdown with instant -5m and +5m steppers up to 180 minutes.",
     config: { focusMin: 10, shortMin: 5, longMin: 15, rounds: 1, sound: "off", chime: true, autoAdvance: false, singleMode: true },
     aeoHeading: "A Tangible Online Countdown You Can Read Across the Room",
-    aeoAnswer: "Most online countdown timers show tiny digits that force you to squint and do mental subtraction. Pomowedge displays a high-contrast Swiss signal-vermilion wedge inside a matte obsidian bezel with bold Rubik tabular numerals, instant -5m and +5m adjustment buttons, live tab-title readout, and a drift-free Date.now() clock.",
+    aeoAnswer: "The online countdown starts at 10 minutes. Use the plus or minus buttons to adjust the duration in steps of five minutes before you start. For a 15-minute presentation, add five minutes once. The shrinking wedge shows how much time remains, and the digital display gives you the exact minutes and seconds.",
     related: ["/25-minute-timer", "/work-break-timer", "/", "/focus-timer"],
     faqs: [
       { q: "What duration range does the online countdown timer support?", a: "You can step the countdown anywhere from 1 minute up to 180 minutes using -5m and +5m buttons, and the dial automatically scales between 60m, 90m, 120m, and 180m." },
@@ -187,7 +187,7 @@ const TOOL_PAGES = [
     subtitle: "30-minute work / 5-minute break loop with Auto-next enabled and color-coded wedges.",
     config: { focusMin: 30, shortMin: 5, longMin: 15, rounds: 4, sound: "off", chime: true, autoAdvance: true, singleMode: false },
     aeoHeading: "Automate Sustainable 30/5 Work and Break Intervals",
-    aeoAnswer: "A 30/5 work-and-break interval timer keeps remote workers, designers, and analysts from sitting through two-hour stretches without resting their eyes or posture. With Auto-next enabled by default, Pomowedge chimes at 30 minutes, flips the wedge from signal-vermilion to spruce-teal for your 5-minute break, and starts the next round automatically.",
+    aeoAnswer: "The work break timer automatically switches between 30 minutes of work and five minutes of rest. Press Start focus once to begin. After the fourth work session, the timer starts a 15-minute break instead of the usual five. Turn off Auto-next if you prefer to start each break and work session yourself.",
     related: ["/", "/50-10-pomodoro", "/focus-timer", "/online-countdown-timer"],
     faqs: [
       { q: "How does Auto-next work on the work-break timer?", a: "When Auto-next: On is active, finishing a 30-minute work block rings the chime and immediately begins the 5-minute spruce-teal break countdown, then cycles into the next work round." },
