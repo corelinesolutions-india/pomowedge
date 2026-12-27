@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Visual Online Countdown Timer — Custom | Pomowedge</title>
+  <meta name="description" content="Free visual online countdown timer with a Time-Timer-style shrinking wedge, instant -5m/+5m steppers, live tab clock, and acoustic chime." />
+  <meta name="google-site-verification" content="tOJptyvaE9GlFDanRX7YAf15_Y9Ti-y9KfUM5iKymT0" />
+  <link rel="canonical" href="https://pomowedge.vercel.app/online-countdown-timer" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Pomowedge" />
+  <meta property="og:title" content="Visual Online Countdown Timer — Custom | Pomowedge" />
+  <meta property="og:description" content="Free visual online countdown timer with a Time-Timer-style shrinking wedge, instant -5m/+5m steppers, live tab clock, and acoustic chime." />
+  <meta property="og:url" content="https://pomowedge.vercel.app/online-countdown-timer" />
+  <meta property="og:image" content="https://pomowedge.vercel.app/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Visual Online Countdown Timer — Custom | Pomowedge" />
+  <meta name="twitter:description" content="Free visual online countdown timer with a Time-Timer-style shrinking wedge, instant -5m/+5m steppers, live tab clock, and acoustic chime." />
+  <meta name="twitter:image" content="https://pomowedge.vercel.app/og.jpg" />
+  <meta name="theme-color" content="#1F2426" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="preload" href="/fonts/rubik-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://pomowedge.vercel.app/#website","url":"https://pomowedge.vercel.app/","name":"Pomowedge","description":"Free visual Pomodoro and focus timer with a sweeping countdown wedge, synthesized brown noise and soft rain, and an inline task queue."},{"@type":"WebApplication","@id":"https://pomowedge.vercel.app/online-countdown-timer#app","name":"Visual Online Countdown Timer","url":"https://pomowedge.vercel.app/online-countdown-timer","applicationCategory":"ProductivityApplication","operatingSystem":"Any (Web Browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free visual online countdown timer with a Time-Timer-style shrinking wedge, instant -5m/+5m steppers, live tab clock, and acoustic chime."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pomowedge","item":"https://pomowedge.vercel.app/"},{"@type":"ListItem","position":2,"name":"Visual Online Countdown Timer","item":"https://pomowedge.vercel.app/online-countdown-timer"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What duration range does the online countdown timer support?","acceptedAnswer":{"@type":"Answer","text":"You can step the countdown anywhere from 1 minute up to 180 minutes using -5m and +5m buttons, and the dial automatically scales between 60m, 90m, 120m, and 180m."}},{"@type":"Question","name":"Does the countdown stay accurate if my laptop slows down background tabs?","acceptedAnswer":{"@type":"Answer","text":"Yes. Remaining time is always computed from the fixed end timestamp minus Date.now(), eliminating setInterval drift."}},{"@type":"Question","name":"Can I see the remaining countdown while working in another browser tab?","acceptedAnswer":{"@type":"Answer","text":"Yes. While running, Pomowedge updates the browser tab title every second (for example, 09:42 · Focus — Pomowedge)."}},{"@type":"Question","name":"Can I bookmark a specific countdown length?","acceptedAnswer":{"@type":"Answer","text":"Yes. Set your preferred minutes and click Share setup to copy a clean #s= URL you can bookmark for one-click reuse."}}]}]}</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to timer</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand-link" href="/">
+      <svg class="brand-mark" viewBox="0 0 64 64" width="30" height="30" aria-hidden="true">
+        <rect x="2" y="2" width="60" height="60" rx="14" fill="#1F2426"/>
+        <circle cx="32" cy="32" r="23" fill="#FBF9F4"/>
+        <path d="M 32 32 L 32 12 A 20 20 0 0 1 49.32 42 Z" fill="#D9381E"/>
+        <circle cx="32" cy="32" r="4.5" fill="#1F2426"/>
+      </svg>
+      <span>Pomowedge</span>
+    </a>
+    <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Primary"><a href="/">Pomodoro</a><a href="/study-timer">Study</a><a href="/focus-timer">Focus</a><a href="/50-10-pomodoro">50/10</a><a href="/adhd-focus-timer">ADHD</a><a href="/deep-work-timer">Deep Work</a></nav>
+  </div>
+</header>
+<main id="main-content" class="page-main">
+  <section id="pomowedge-app" class="bench-grid"
+    data-focus="10"
+    data-short="5"
+    data-long="15"
+    data-rounds="1"
+    data-sound="off"
+    data-chime="true"
+    data-auto="false"
+    data-single="true">
+
+    <div class="control-col">
+      <div class="hero-head">
+        <h1>Visual Online Countdown Timer</h1>
+        <p class="hero-sub">10-minute visual wedge countdown with instant -5m and +5m steppers up to 180 minutes.</p>
+      </div>
+
+      <div class="chip-row" role="group" aria-label="Timer presets and steppers">
+        <button type="button" class="pill-btn" data-preset="classic">25/5 Classic</button>
+        <button type="button" class="pill-btn" data-preset="deep">50/10 Deep</button>
+        <button type="button" class="pill-btn" data-preset="sprint">15/3 Sprint</button>
+        <button type="button" class="pill-btn" data-preset="ultradian">90/20 Ultradian</button>
+        <button type="button" id="btn-minus-5" class="pill-btn" aria-label="Subtract 5 minutes">-5m</button>
+        <button type="button" id="btn-plus-5" class="pill-btn" aria-label="Add 5 minutes">+5m</button>
+      </div>
+
+      <div class="chip-row" role="group" aria-label="Primary timer actions">
+        <button type="button" id="btn-start" class="cta-btn">Start focus</button>
+        <button type="button" id="btn-reset" class="pill-btn">Reset</button>
+        <button type="button" id="btn-skip" class="pill-btn">Skip phase</button>
+      </div>
+
+      <div class="chip-row" role="group" aria-label="Ambient sound and sharing">
+        <button type="button" class="pill-btn" data-sound-mode="off">Sound: Off</button>
+        <button type="button" class="pill-btn" data-sound-mode="brown">Brown noise</button>
+        <button type="button" class="pill-btn" data-sound-mode="rain">Soft rain</button>
+        <button type="button" id="btn-chime" class="pill-btn">Chime: On</button>
+        <button type="button" id="btn-auto" class="pill-btn">Auto-next: Off</button>
+        <button type="button" id="btn-share" class="pill-btn">Share setup</button>
+      </div>
+
+      <p id="status-banner" class="status-banner" role="status" aria-live="polite" hidden></p>
+      <p class="trust-line">Runs 100% in your browser — zero sign-up, zero external audio, works offline. Keys: Space, R, S.</p>
+
+      <div class="task-card">
+        <h2>Active Task Queue</h2>
+        <form id="task-form" class="task-form" autocomplete="off">
+          <label class="skip-link" for="task-input">Add a task for this focus block</label>
+          <input id="task-input" class="task-input" type="text" maxlength="120" placeholder="Add a task for this focus block…" />
+          <button type="submit" class="pill-btn">Add task</button>
+        </form>
+        <p id="task-empty" class="task-empty">Jot down 2–4 tasks for this block and check them off between chimes.</p>
+        <ul id="task-list" class="task-list"></ul>
+      </div>
+    </div>
+
+    <div class="dial-col">
+      <div class="bezel-casing" aria-label="Visual countdown dial">
+        <div class="bezel-top">
+          <span class="bezel-brand">POMOWEDGE</span>
+          <div class="phase-tabs" role="group" aria-label="Switch phase">
+            <button type="button" class="phase-tab is-active" data-phase-select="focus">Focus</button>
+            <button type="button" class="phase-tab" data-phase-select="short">Short</button>
+            <button type="button" class="phase-tab" data-phase-select="long">Long</button>
+          </div>
+        </div>
+
+        <div class="dial-stage">
+          <svg class="dial-svg" viewBox="0 0 320 320" role="img" aria-label="Shrinking visual countdown wedge">
+            <circle cx="160" cy="160" r="150" fill="#FBF9F4" stroke="#B8C3BF" stroke-width="2"/>
+            <path id="wedge-arc" d="" fill="#D9381E"/>
+            <line x1="160.00" y1="44.00" x2="160.00" y2="32.00" stroke="#18201E" stroke-width="3" stroke-linecap="round"/><line x1="220.00" y1="56.08" x2="224.00" y2="49.15" stroke="#18201E" stroke-width="1.5" stroke-linecap="round"/><line x1="263.92" y1="100.00" x2="270.85" y2="96.00" stroke="#18201E" stroke-width="1.5" stroke-linecap="round"/><line x1="276.00" y1="160.00" x2="288.00" y2="160.00" stroke="#18201E" stroke-width="3" stroke-linecap="round"/><line x1="263.92" y1="220.00" x2="270.85" y2="224.00" stroke="#18201E" stroke-width="1.5" stroke-linecap="round"/><line x1="220.00" y1="263.92" x2="224.00" y2="270.85" stroke="#18201E" stroke-width="1.5" stroke-linecap="round"/><line x1="160.00" y1="276.00" x2="160.00" y2="288.00" stroke="#18201E" stroke-width="3" stroke-linecap="round"/><line x1="100.00" y1="263.92" x2="96.00" y2="270.85" stroke="#18201E" stroke-width="1.5" stroke-linecap="round"/><line x1="56.08" y1="220.00" x2="49.15" y2="224.00" stroke="#18201E" stroke-width="1.5" stroke-linecap="round"/><line x1="44.00" y1="160.00" x2="32.00" y2="160.00" stroke="#18201E" stroke-width="3" stroke-linecap="round"/><line x1="56.08" y1="100.00" x2="49.15" y2="96.00" stroke="#18201E" stroke-width="1.5" stroke-linecap="round"/><line x1="100.00" y1="56.08" x2="96.00" y2="49.15" stroke="#18201E" stroke-width="1.5" stroke-linecap="round"/>
+            <text id="dial-num-top" x="160" y="29" text-anchor="middle" fill="#18201E" font-family="Rubik, sans-serif" font-weight="700" font-size="18">0</text>
+            <text id="dial-num-right" x="294" y="166" text-anchor="middle" fill="#18201E" font-family="Rubik, sans-serif" font-weight="700" font-size="18">15</text>
+            <text id="dial-num-bottom" x="160" y="305" text-anchor="middle" fill="#18201E" font-family="Rubik, sans-serif" font-weight="700" font-size="18">30</text>
+            <text id="dial-num-left" x="26" y="166" text-anchor="middle" fill="#18201E" font-family="Rubik, sans-serif" font-weight="700" font-size="18">45</text>
+          </svg>
+          <div class="dial-center-overlay">
+            <div class="dial-hub">
+              <div id="clock-readout" class="clock-readout">10:00</div>
+              <div id="phase-badge" class="phase-badge">FOCUS</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bezel-footer">
+          <div class="bezel-meta">
+            <span id="round-readout" class="round-readout">10-minute countdown</span>
+            <span id="today-stats" class="today-stats">0m today · 0 rounds</span>
+          </div>
+          <button type="button" id="btn-download-png" class="png-btn">Download PNG summary</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="editorial-stack">
+    <section class="editorial-panel">
+      <h2>A Tangible Online Countdown You Can Read Across the Room</h2>
+      <p>Most online countdown timers show tiny digits that force you to squint and do mental subtraction. Pomowedge displays a high-contrast Swiss signal-vermilion wedge inside a matte obsidian bezel with bold Rubik tabular numerals, instant -5m and +5m adjustment buttons, live tab-title readout, and a drift-free Date.now() clock.</p>
+    </section>
+
+    <section class="editorial-panel">
+      <h2>Focus Cadence Reference</h2>
+      <div class="table-wrap">
+        <table class="ref-table">
+          <thead>
+            <tr>
+              <th>Preset</th>
+              <th>Focus</th>
+              <th>Short Break</th>
+              <th>Long Break</th>
+              <th>Best For</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>25/5 Classic</td><td>25 min</td><td>5 min</td><td>15 min (4 rounds)</td><td>Daily tasks, writing drafts, inbox triage</td></tr>
+            <tr><td>50/10 Deep</td><td>50 min</td><td>10 min</td><td>20 min (4 rounds)</td><td>Exam study, dense reading, coding sprints</td></tr>
+            <tr><td>15/3 Sprint</td><td>15 min</td><td>3 min</td><td>10 min (4 rounds)</td><td>ADHD momentum, overcoming procrastination</td></tr>
+            <tr><td>90/20 Ultradian</td><td>90 min</td><td>20 min</td><td>30 min (2 rounds)</td><td>Deep architecture, research, long-form work</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="editorial-panel">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list"><div class="faq-item"><h3>What duration range does the online countdown timer support?</h3><p>You can step the countdown anywhere from 1 minute up to 180 minutes using -5m and +5m buttons, and the dial automatically scales between 60m, 90m, 120m, and 180m.</p></div><div class="faq-item"><h3>Does the countdown stay accurate if my laptop slows down background tabs?</h3><p>Yes. Remaining time is always computed from the fixed end timestamp minus Date.now(), eliminating setInterval drift.</p></div><div class="faq-item"><h3>Can I see the remaining countdown while working in another browser tab?</h3><p>Yes. While running, Pomowedge updates the browser tab title every second (for example, 09:42 · Focus — Pomowedge).</p></div><div class="faq-item"><h3>Can I bookmark a specific countdown length?</h3><p>Yes. Set your preferred minutes and click Share setup to copy a clean #s= URL you can bookmark for one-click reuse.</p></div></div>
+    </section>
+
+    <section class="editorial-panel">
+      <h2>Related Visual Timers</h2>
+      <div class="related-links"><a class="related-link" href="/25-minute-timer">25 Minute Visual Timer</a><a class="related-link" href="/work-break-timer">Work &amp; Break Interval Timer</a><a class="related-link" href="/">Free Visual Pomodoro Timer</a><a class="related-link" href="/focus-timer">Distraction-Free Focus Timer</a></div>
+    </section>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span>Pomowedge — 100% browser-side visual focus timer. Zero sign-up, zero tracking.</span>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="/">Pomodoro</a>
+      <a href="/study-timer">Study Timer</a>
+      <a href="/pomodoro-with-ambient-sound">Ambient Sound</a>
+      <a href="/online-countdown-timer">Countdown</a>
+      <a href="/work-break-timer">Work/Break</a>
+      <a href="/about">About</a>
+      <a href="/privacy">Privacy</a>
+    </nav>
+  </div>
+</footer>
+<script type="module" src="/src/app.js"></script>
+</body>
+</html>

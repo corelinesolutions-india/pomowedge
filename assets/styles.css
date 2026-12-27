@@ -1,0 +1,868 @@
+/* Pomowedge — Braun / Time-Timer Focus Instrument Stylesheet */
+
+@font-face {
+  font-family: "Rubik";
+  src: url("/fonts/rubik-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Manrope";
+  src: url("/fonts/manrope-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Manrope";
+  src: url("/fonts/manrope-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Manrope";
+  src: url("/fonts/manrope-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Manrope";
+  src: url("/fonts/manrope-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --desk: #DCE2E0;
+  --bezel: #1F2426;
+  --bezel-rim: #30383B;
+  --dial: #FBF9F4;
+  --surface-soft: #EFF3F1;
+  --wedge-focus: #D9381E;
+  --wedge-break: #0F5C4D;
+  --cta: #0F5C4D;
+  --cta-hover: #0B483C;
+  --ink: #18201E;
+  --ink-muted: #43504C;
+  --line: #B8C3BF;
+  --focus-ring: #0F5C4D;
+  --danger: #A62614;
+  --radius-bezel: 24px;
+  --radius-card: 14px;
+  --radius-pill: 10px;
+  --font-display: "Rubik", system-ui, -apple-system, sans-serif;
+  --font-ui: "Manrope", system-ui, -apple-system, sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--desk);
+  min-height: 100vh;
+}
+
+a {
+  color: var(--cta);
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--cta-hover);
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  background: var(--bezel);
+  color: #FFFFFF;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  z-index: 100;
+}
+
+.skip-link:focus {
+  left: 12px;
+}
+
+/* Header */
+.site-header {
+  background: var(--dial);
+  border-bottom: 1px solid var(--line);
+}
+
+.header-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: -0.02em;
+  min-height: 44px;
+}
+
+.brand-mark {
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  display: block;
+}
+
+.nav-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 72px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line);
+  background: var(--surface-soft);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.site-nav {
+  display: none;
+  width: 100%;
+  flex-direction: row;
+  flex-wrap: wrap;
+  overflow-x: visible;
+  gap: 8px;
+  padding: 8px 0 4px;
+}
+
+.site-nav.is-open {
+  display: flex;
+}
+
+.site-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  background: var(--surface-soft);
+}
+
+.site-nav a[aria-current="page"] {
+  background: var(--bezel);
+  color: #FFFFFF;
+}
+
+@media (min-width: 960px) {
+  .header-inner {
+    padding: 10px 24px;
+    flex-wrap: nowrap;
+  }
+  .nav-toggle {
+    display: none;
+  }
+  .site-nav {
+    display: flex;
+    width: auto;
+    padding: 0;
+    gap: 6px;
+  }
+  .site-nav a {
+    background: transparent;
+    padding: 0 12px;
+  }
+  .site-nav a:hover {
+    background: var(--surface-soft);
+  }
+  .site-nav a[aria-current="page"] {
+    background: var(--bezel);
+    color: #FFFFFF;
+  }
+}
+
+/* Main Bench */
+.page-main {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 16px 12px 48px;
+}
+
+@media (min-width: 480px) {
+  .page-main {
+    padding: 20px 20px 56px;
+  }
+}
+
+@media (min-width: 960px) {
+  .page-main {
+    padding: 28px 24px 72px;
+  }
+}
+
+.bench-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .bench-grid {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 28px;
+  }
+}
+
+.control-col, .dial-col {
+  min-width: 0;
+}
+
+.hero-head {
+  margin-bottom: 14px;
+}
+
+.hero-head h1 {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 26px;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.hero-sub {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--ink-muted);
+  text-wrap: pretty;
+}
+
+@media (min-width: 960px) {
+  .hero-head h1 {
+    font-size: 36px;
+  }
+  .hero-sub {
+    font-size: 16px;
+  }
+}
+
+/* Tactile Pill Rows — Mandatory Gate 9 flex-wrap + overflow-x: visible */
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  overflow-x: visible;
+  gap: 8px;
+  margin-bottom: 12px;
+  max-width: 100%;
+}
+
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line);
+  background: var(--dial);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out;
+}
+
+.pill-btn:hover {
+  background: var(--surface-soft);
+  border-color: #8C9B96;
+}
+
+.pill-btn.is-active {
+  background: var(--bezel);
+  border-color: var(--bezel);
+  color: #FFFFFF;
+}
+
+.cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--cta);
+  background: var(--cta);
+  color: #FFFFFF;
+  font-family: var(--font-ui);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 150ms ease-out, border-color 150ms ease-out;
+}
+
+.cta-btn:hover {
+  background: var(--cta-hover);
+  border-color: var(--cta-hover);
+}
+
+.status-banner {
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--dial);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.status-banner.is-error {
+  border-color: var(--danger);
+  color: var(--danger);
+  background: #FFF6F4;
+}
+
+.trust-line {
+  margin: 4px 0 16px;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+/* Signature Object: Obsidian Braun/Time-Timer Bezel & Alabaster Dial */
+.bezel-casing {
+  background: var(--bezel);
+  border: 2px solid var(--bezel-rim);
+  border-radius: var(--radius-bezel);
+  padding: 14px;
+  color: #FBF9F4;
+  box-shadow: 0 14px 32px rgba(24, 32, 30, 0.16);
+}
+
+@media (min-width: 480px) {
+  .bezel-casing {
+    padding: 20px;
+  }
+}
+
+.bezel-top {
+  display: flex;
+  flex-wrap: wrap;
+  overflow-x: visible;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.bezel-brand {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #C7D1CE;
+}
+
+.phase-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  overflow-x: visible;
+  gap: 8px;
+}
+
+.phase-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 11px;
+  border-radius: 8px;
+  border: 1px solid #3B4448;
+  background: #282F32;
+  color: #E8EEEC;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.phase-tab.is-active {
+  background: var(--dial);
+  color: var(--ink);
+  border-color: var(--dial);
+}
+
+.dial-stage {
+  position: relative;
+  width: 100%;
+  max-width: 340px;
+  margin: 0 auto;
+  aspect-ratio: 1 / 1;
+}
+
+.dial-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.dial-center-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.dial-hub {
+  width: 142px;
+  height: 142px;
+  border-radius: 50%;
+  background: var(--dial);
+  border: 2px solid var(--line);
+  box-shadow: 0 4px 14px rgba(24, 32, 30, 0.14);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+@media (max-width: 360px) {
+  .dial-hub {
+    width: 128px;
+    height: 128px;
+  }
+}
+
+.clock-readout {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 38px;
+  line-height: 1.05;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 360px) {
+  .clock-readout {
+    font-size: 32px;
+  }
+}
+
+.phase-badge {
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--wedge-focus);
+}
+
+.phase-badge.is-break {
+  color: var(--wedge-break);
+}
+
+.bezel-footer {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #323B3E;
+  display: flex;
+  flex-wrap: wrap;
+  overflow-x: visible;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.bezel-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.round-readout {
+  font-size: 14px;
+  font-weight: 700;
+  color: #FBF9F4;
+}
+
+.today-stats {
+  font-size: 13px;
+  color: #C7D1CE;
+  font-variant-numeric: tabular-nums;
+}
+
+.png-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid #485357;
+  background: #2C3437;
+  color: #FFFFFF;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.png-btn:hover {
+  background: #3A4448;
+}
+
+/* Task Queue Card */
+.task-card {
+  background: var(--dial);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  padding: 16px;
+}
+
+.task-card h2 {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.task-form {
+  display: flex;
+  flex-wrap: wrap;
+  overflow-x: visible;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.task-input {
+  flex: 1 1 180px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line);
+  background: #FFFFFF;
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 16px;
+}
+
+.task-empty {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+
+.task-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.task-item {
+  display: flex;
+  flex-wrap: wrap;
+  overflow-x: visible;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--surface-soft);
+  border: 1px solid #D1DBD7;
+}
+
+.task-item.is-done .task-text {
+  text-decoration: line-through;
+  color: var(--ink-muted);
+}
+
+.task-text {
+  flex: 1 1 120px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.task-check, .task-del {
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--dial);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.task-item.is-done .task-check {
+  background: var(--cta);
+  border-color: var(--cta);
+  color: #FFFFFF;
+}
+
+/* Below-the-Fold Editorial Sections */
+.editorial-stack {
+  margin-top: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.editorial-panel {
+  background: var(--dial);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  padding: 20px 18px;
+}
+
+@media (min-width: 720px) {
+  .editorial-panel {
+    padding: 28px 32px;
+  }
+}
+
+.editorial-panel h2 {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.editorial-panel p {
+  margin: 0 0 12px;
+  max-width: 68ch;
+  color: var(--ink);
+}
+
+.editorial-panel p:last-child {
+  margin-bottom: 0;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 12px;
+}
+
+.ref-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  text-align: left;
+}
+
+.ref-table th, .ref-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.ref-table th {
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--surface-soft);
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.faq-item {
+  border-bottom: 1px solid #D5DFDB;
+  padding-bottom: 14px;
+}
+
+.faq-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.faq-item h3 {
+  margin: 0 0 6px;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.faq-item p {
+  margin: 0;
+  font-size: 15px;
+  color: var(--ink-muted);
+}
+
+.related-links {
+  display: flex;
+  flex-wrap: wrap;
+  overflow-x: visible;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.related-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line);
+  background: var(--surface-soft);
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.related-link:hover {
+  background: var(--bezel);
+  border-color: var(--bezel);
+  color: #FFFFFF;
+}
+
+/* Info pages (About / Privacy / 404) */
+.info-article {
+  max-width: 780px;
+  background: var(--dial);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  padding: 24px 20px;
+}
+
+@media (min-width: 720px) {
+  .info-article {
+    padding: 36px 40px;
+  }
+}
+
+.info-article h1 {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-size: 30px;
+  line-height: 1.2;
+}
+
+.info-article h2 {
+  margin: 24px 0 8px;
+  font-family: var(--font-display);
+  font-size: 20px;
+}
+
+.info-article ul {
+  padding-left: 20px;
+}
+
+/* Footer */
+.site-footer {
+  border-top: 1px solid var(--line);
+  background: var(--dial);
+  padding: 24px 16px;
+}
+
+.footer-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  overflow-x: visible;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  overflow-x: visible;
+  gap: 8px;
+}
+
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 10px;
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pomodoro Timer with Brown Noise &amp; Rain | Pomowedge</title>
+  <meta name="description" content="Free Pomodoro timer with built-in Web Audio brown noise and soft rain—zero MP3 downloads, zero loops buffering, 100% browser-synthesized sound." />
+  <meta name="google-site-verification" content="tOJptyvaE9GlFDanRX7YAf15_Y9Ti-y9KfUM5iKymT0" />
+  <link rel="canonical" href="https://pomowedge.vercel.app/pomodoro-with-ambient-sound" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Pomowedge" />
+  <meta property="og:title" content="Pomodoro Timer with Brown Noise &amp; Rain | Pomowedge" />
+  <meta property="og:description" content="Free Pomodoro timer with built-in Web Audio brown noise and soft rain—zero MP3 downloads, zero loops buffering, 100% browser-synthesized sound." />
+  <meta property="og:url" content="https://pomowedge.vercel.app/pomodoro-with-ambient-sound" />
+  <meta property="og:image" content="https://pomowedge.vercel.app/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Pomodoro Timer with Brown Noise &amp; Rain | Pomowedge" />
+  <meta name="twitter:description" content="Free Pomodoro timer with built-in Web Audio brown noise and soft rain—zero MP3 downloads, zero loops buffering, 100% browser-synthesized sound." />
+  <meta name="twitter:image" content="https://pomowedge.vercel.app/og.jpg" />
+  <meta name="theme-color" content="#1F2426" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="preload" href="/fonts/rubik-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://pomowedge.vercel.app/#website","url":"https://pomowedge.vercel.app/","name":"Pomowedge","description":"Free visual Pomodoro and focus timer with a sweeping countdown wedge, synthesized brown noise and soft rain, and an inline task queue."},{"@type":"WebApplication","@id":"https://pomowedge.vercel.app/pomodoro-with-ambient-sound#app","name":"Pomodoro Timer with Ambient Sound","url":"https://pomowedge.vercel.app/pomodoro-with-ambient-sound","applicationCategory":"ProductivityApplication","operatingSystem":"Any (Web Browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free Pomodoro timer with built-in Web Audio brown noise and soft rain—zero MP3 downloads, zero loops buffering, 100% browser-synthesized sound."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pomowedge","item":"https://pomowedge.vercel.app/"},{"@type":"ListItem","position":2,"name":"Pomodoro Timer with Ambient Sound","item":"https://pomowedge.vercel.app/pomodoro-with-ambient-sound"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does Pomowedge generate Brown Noise and Soft Rain with zero audio files?","acceptedAnswer":{"@type":"Answer","text":"It builds a 4-second procedural AudioBuffer in JavaScript and shapes it through low-pass (380 Hz for brown noise) or band-pass (1100 Hz for soft rain) Web Audio filters."}},{"@type":"Question","name":"Why doesn't the ambient sound auto-play before I click?","acceptedAnswer":{"@type":"Answer","text":"Modern browsers block audio until a user gesture. Clicking Start focus, Brown noise, or Soft rain starts the synthesized audio smoothly with a gentle fade-in."}},{"@type":"Question","name":"Will the end-of-round chime still be audible over brown noise?","acceptedAnswer":{"@type":"Answer","text":"Yes. The two-tone acoustic desk chime (528 Hz and 792 Hz) cuts gently above the low-passed brown noise without startling you."}},{"@type":"Question","name":"Does the ambient sound work offline?","acceptedAnswer":{"@type":"Answer","text":"Yes. Because zero MP3 or CDN audio files are fetched, Brown Noise and Soft Rain work completely offline."}}]}]}</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to timer</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand-link" href="/">
+      <svg class="brand-mark" viewBox="0 0 64 64" width="30" height="30" aria-hidden="true">
+        <rect x="2" y="2" width="60" height="60" rx="14" fill="#1F2426"/>
+        <circle cx="32" cy="32" r="23" fill="#FBF9F4"/>
+        <path d="M 32 32 L 32 12 A 20 20 0 0 1 49.32 42 Z" fill="#D9381E"/>
+        <circle cx="32" cy="32" r="4.5" fill="#1F2426"/>
+      </svg>
+      <span>Pomowedge</span>
+    </a>
+    <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Primary"><a href="/">Pomodoro</a><a href="/study-timer">Study</a><a href="/focus-timer">Focus</a><a href="/50-10-pomodoro">50/10</a><a href="/adhd-focus-timer">ADHD</a><a href="/deep-work-timer">Deep Work</a></nav>
+  </div>
+</header>
+<main id="main-content" class="page-main">
+  <section id="pomowedge-app" class="bench-grid"
+    data-focus="25"
+    data-short="5"
+    data-long="15"
+    data-rounds="4"
+    data-sound="brown"
+    data-chime="true"
+    data-auto="false"
+    data-single="false">
+
+    <div class="control-col">
+      <div class="hero-head">
+        <h1>Pomodoro Timer with Ambient Sound</h1>
+        <p class="hero-sub">25/5 Pomodoro dial paired with pure Web Audio brown noise and soft rain.</p>
+      </div>
+
+      <div class="chip-row" role="group" aria-label="Timer presets and steppers">
+        <button type="button" class="pill-btn" data-preset="classic">25/5 Classic</button>
+        <button type="button" class="pill-btn" data-preset="deep">50/10 Deep</button>
+        <button type="button" class="pill-btn" data-preset="sprint">15/3 Sprint</button>
+        <button type="button" class="pill-btn" data-preset="ultradian">90/20 Ultradian</button>
+        <button type="button" id="btn-minus-5" class="pill-btn" aria-label="Subtract 5 minutes">-5m</button>
+        <button type="button" id="btn-plus-5" class="pill-btn" aria-label="Add 5 minutes">+5m</button>
+      </div>
+
+      <div class="chip-row" role="group" aria-label="Primary timer actions">
+        <button type="button" id="btn-start" class="cta-btn">Start focus</button>
+        <button type="button" id="btn-reset" class="pill-btn">Reset</button>
+        <button type="button" id="btn-skip" class="pill-btn">Skip phase</button>
+      </div>
+
+      <div class="chip-row" role="group" aria-label="Ambient sound and sharing">
+        <button type="button" class="pill-btn" data-sound-mode="off">Sound: Off</button>
+        <button type="button" class="pill-btn" data-sound-mode="brown">Brown noise</button>
+        <button type="button" class="pill-btn" data-sound-mode="rain">Soft rain</button>
+        <button type="button" id="btn-chime" class="pill-btn">Chime: On</button>
+        <button type="button" id="btn-auto" class="pill-btn">Auto-next: Off</button>
+        <button type="button" id="btn-share" class="pill-btn">Share setup</button>
+      </div>
+
+      <p id="status-banner" class="status-banner" role="status" aria-live="polite" hidden></p>
+      <p class="trust-line">Runs 100% in your browser — zero sign-up, zero external audio, works offline. Keys: Space, R, S.</p>
+
+      <div class="task-card">
+        <h2>Active Task Queue</h2>
+        <form id="task-form" class="task-form" autocomplete="off">
+          <label class="skip-link" for="task-input">Add a task for this focus block</label>
+          <input id="task-input" class="task-input" type="text" maxlength="120" placeholder="Add a task for this focus block…" />
+          <button type="submit" class="pill-btn">Add task</button>
+        </form>
+        <p id="task-empty" class="task-empty">Jot down 2–4 tasks for this block and check them off between chimes.</p>
+        <ul id="task-list" class="task-list"></ul>
+      </div>
+    </div>
+
+    <div class="dial-col">
+      <div class="bezel-casing" aria-label="Visual countdown dial">
+        <div class="bezel-top">
+          <span class="bezel-brand">POMOWEDGE</span>
+          <div class="phase-tabs" role="group" aria-label="Switch phase">
+            <button type="button" class="phase-tab is-active" data-phase-select="focus">Focus</button>
+            <button type="button" class="phase-tab" data-phase-select="short">Short</button>
+            <button type="button" class="phase-tab" data-phase-select="long">Long</button>
+          </div>
+        </div>
+
+        <div class="dial-stage">
+          <svg class="dial-svg" viewBox="0 0 320 320" role="img" aria-label="Shrinking visual countdown wedge">
+            <circle cx="160" cy="160" r="150" fill="#FBF9F4" stroke="#B8C3BF" stroke-width="2"/>
+            <path id="wedge-arc" d="" fill="#D9381E"/>
+            <line x1="160.00" y1="44.00" x2="160.00" y2="32.00" stroke="#18201E" stroke-width="3" stroke-linecap="round"/><line x1="220.00" y1="56.08" x2="224.00" y2="49.15" stroke="#18201E" stroke-width="1.5" stroke-linecap="round"/><line x1="263.92" y1="100.00" x2="270.85" y2="96.00" stroke="#18201E" stroke-width="1.5" stroke-linecap="round"/><line x1="276.00" y1="160.00" x2="288.00" y2="160.00" stroke="#18201E" stroke-width="3" stroke-linecap="round"/><line x1="263.92" y1="220.00" x2="270.85" y2="224.00" stroke="#18201E" stroke-width="1.5" stroke-linecap="round"/><line x1="220.00" y1="263.92" x2="224.00" y2="270.85" stroke="#18201E" stroke-width="1.5" stroke-linecap="round"/><line x1="160.00" y1="276.00" x2="160.00" y2="288.00" stroke="#18201E" stroke-width="3" stroke-linecap="round"/><line x1="100.00" y1="263.92" x2="96.00" y2="270.85" stroke="#18201E" stroke-width="1.5" stroke-linecap="round"/><line x1="56.08" y1="220.00" x2="49.15" y2="224.00" stroke="#18201E" stroke-width="1.5" stroke-linecap="round"/><line x1="44.00" y1="160.00" x2="32.00" y2="160.00" stroke="#18201E" stroke-width="3" stroke-linecap="round"/><line x1="56.08" y1="100.00" x2="49.15" y2="96.00" stroke="#18201E" stroke-width="1.5" stroke-linecap="round"/><line x1="100.00" y1="56.08" x2="96.00" y2="49.15" stroke="#18201E" stroke-width="1.5" stroke-linecap="round"/>
+            <text id="dial-num-top" x="160" y="29" text-anchor="middle" fill="#18201E" font-family="Rubik, sans-serif" font-weight="700" font-size="18">0</text>
+            <text id="dial-num-right" x="294" y="166" text-anchor="middle" fill="#18201E" font-family="Rubik, sans-serif" font-weight="700" font-size="18">15</text>
+            <text id="dial-num-bottom" x="160" y="305" text-anchor="middle" fill="#18201E" font-family="Rubik, sans-serif" font-weight="700" font-size="18">30</text>
+            <text id="dial-num-left" x="26" y="166" text-anchor="middle" fill="#18201E" font-family="Rubik, sans-serif" font-weight="700" font-size="18">45</text>
+          </svg>
+          <div class="dial-center-overlay">
+            <div class="dial-hub">
+              <div id="clock-readout" class="clock-readout">25:00</div>
+              <div id="phase-badge" class="phase-badge">FOCUS</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bezel-footer">
+          <div class="bezel-meta">
+            <span id="round-readout" class="round-readout">Round 1 of 4</span>
+            <span id="today-stats" class="today-stats">0m today · 0 rounds</span>
+          </div>
+          <button type="button" id="btn-download-png" class="png-btn">Download PNG summary</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="editorial-stack">
+    <section class="editorial-panel">
+      <h2>Pure Browser Brown Noise and Soft Rain — Zero Streaming</h2>
+      <p>Instead of streaming heavy audio files or YouTube tabs that drain battery and break offline, Pomowedge synthesizes continuous Brown Noise and Soft Rain mathematically inside your browser's Web Audio API. Switch between Off, Brown noise, and Soft rain with one tap while your 25/5 visual wedge counts down smoothly.</p>
+    </section>
+
+    <section class="editorial-panel">
+      <h2>Focus Cadence Reference</h2>
+      <div class="table-wrap">
+        <table class="ref-table">
+          <thead>
+            <tr>
+              <th>Preset</th>
+              <th>Focus</th>
+              <th>Short Break</th>
+              <th>Long Break</th>
+              <th>Best For</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>25/5 Classic</td><td>25 min</td><td>5 min</td><td>15 min (4 rounds)</td><td>Daily tasks, writing drafts, inbox triage</td></tr>
+            <tr><td>50/10 Deep</td><td>50 min</td><td>10 min</td><td>20 min (4 rounds)</td><td>Exam study, dense reading, coding sprints</td></tr>
+            <tr><td>15/3 Sprint</td><td>15 min</td><td>3 min</td><td>10 min (4 rounds)</td><td>ADHD momentum, overcoming procrastination</td></tr>
+            <tr><td>90/20 Ultradian</td><td>90 min</td><td>20 min</td><td>30 min (2 rounds)</td><td>Deep architecture, research, long-form work</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="editorial-panel">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list"><div class="faq-item"><h3>How does Pomowedge generate Brown Noise and Soft Rain with zero audio files?</h3><p>It builds a 4-second procedural AudioBuffer in JavaScript and shapes it through low-pass (380 Hz for brown noise) or band-pass (1100 Hz for soft rain) Web Audio filters.</p></div><div class="faq-item"><h3>Why doesn't the ambient sound auto-play before I click?</h3><p>Modern browsers block audio until a user gesture. Clicking Start focus, Brown noise, or Soft rain starts the synthesized audio smoothly with a gentle fade-in.</p></div><div class="faq-item"><h3>Will the end-of-round chime still be audible over brown noise?</h3><p>Yes. The two-tone acoustic desk chime (528 Hz and 792 Hz) cuts gently above the low-passed brown noise without startling you.</p></div><div class="faq-item"><h3>Does the ambient sound work offline?</h3><p>Yes. Because zero MP3 or CDN audio files are fetched, Brown Noise and Soft Rain work completely offline.</p></div></div>
+    </section>
+
+    <section class="editorial-panel">
+      <h2>Related Visual Timers</h2>
+      <div class="related-links"><a class="related-link" href="/adhd-focus-timer">Visual ADHD Focus Timer</a><a class="related-link" href="/">Free Visual Pomodoro Timer</a><a class="related-link" href="/study-timer">Online Study Timer</a><a class="related-link" href="/deep-work-timer">90-Minute Deep Work Timer</a></div>
+    </section>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span>Pomowedge — 100% browser-side visual focus timer. Zero sign-up, zero tracking.</span>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="/">Pomodoro</a>
+      <a href="/study-timer">Study Timer</a>
+      <a href="/pomodoro-with-ambient-sound">Ambient Sound</a>
+      <a href="/online-countdown-timer">Countdown</a>
+      <a href="/work-break-timer">Work/Break</a>
+      <a href="/about">About</a>
+      <a href="/privacy">Privacy</a>
+    </nav>
+  </div>
+</footer>
+<script type="module" src="/src/app.js"></script>
+</body>
+</html>
