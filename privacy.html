@@ -52,13 +52,13 @@
       <p>Pomowedge is built to stay private by design. You never create an account, enter an email address, or send your tasks or focus history to any server.</p>
       <h2>What Stays on Your Device</h2>
       <ul>
-        <li><strong>Untouched visits write zero storage:</strong> Simply opening a page or browsing presets writes nothing to <code>localStorage</code>.</li>
+        <li><strong>Untouched visits write zero storage:</strong> Opening a page saves nothing. Timer edits including presets are remembered per page on this device. Restore defaults clears that setup. Shared setups are temporary.</li>
         <li><strong>Active sessions stay local:</strong> Once you start a timer or add a task, your daily focus totals and task list are saved only in your own browser's <code>localStorage</code> (<code>pomowedge_state_v1</code>).</li>
         <li><strong>Shared setup links:</strong> Clicking <em>Share setup</em> encodes only numeric timer settings (focus minutes, breaks, rounds, sound mode) into the URL fragment (<code>#s=...</code>), never your tasks.</li>
         <li><strong>Minimal aggregate page views:</strong> Pomowedge uses cookieless Vercel Web Analytics to count aggregate page views without tracking personal profiles or cross-site behavior.</li>
       </ul>
     
-    <p><a href="/">Return to the Pomodoro timer</a></p>
+    <p><a class="timer-return" href="/">Return to the Pomodoro timer</a></p>
   </article>
 </main>
 <footer class="site-footer">

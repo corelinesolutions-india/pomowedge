@@ -895,3 +895,6 @@ a:hover {
   .hero-head h1 { font-size: 22px; }
   .chip-row:has(#btn-start) button { font-size: 14px; padding-inline: 6px; }
 }
+
+.timer-return { display: inline-flex; align-items: center; min-height: 44px; }
+#btn-defaults[hidden] { display: none; }

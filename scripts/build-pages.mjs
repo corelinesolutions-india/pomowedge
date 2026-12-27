@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+const ROOT = path.resolve(import.meta.dirname, "..");
 const ORIGIN = "https://pomowedge.vercel.app";
 const GSC_TOKEN = "tOJptyvaE9GlFDanRX7YAf15_Y9Ti-y9KfUM5iKymT0";
 const TODAY = "2026-12-27";
@@ -409,6 +409,7 @@ ${renderHeader(pathUrl)}
         <button type="button" id="btn-chime" class="pill-btn">Chime: On</button>
         <button type="button" id="btn-auto" class="pill-btn">Auto-next: Off</button>
         <button type="button" id="btn-share" class="pill-btn">Share setup</button>
+        <button type="button" id="btn-defaults" class="pill-btn" hidden>Restore defaults</button>
       </div>
 
       <p id="status-banner" class="status-banner" role="status" aria-live="polite" hidden></p>
@@ -539,7 +540,7 @@ ${renderHeader("/" + slug)}
   <article class="info-article">
     <h1>${escapeHtml(h1)}</h1>
     ${bodyHtml}
-    <p><a href="/">Return to the Pomodoro timer</a></p>
+    <p><a class="timer-return" href="/">Return to the Pomodoro timer</a></p>
   </article>
 </main>
 ${renderFooter()}
@@ -587,7 +588,7 @@ fs.writeFileSync(
       <p>Pomowedge is built to stay private by design. You never create an account, enter an email address, or send your tasks or focus history to any server.</p>
       <h2>What Stays on Your Device</h2>
       <ul>
-        <li><strong>Untouched visits write zero storage:</strong> Simply opening a page or browsing presets writes nothing to <code>localStorage</code>.</li>
+        <li><strong>Untouched visits write zero storage:</strong> Opening a page saves nothing. Timer edits including presets are remembered per page on this device. Restore defaults clears that setup. Shared setups are temporary.</li>
         <li><strong>Active sessions stay local:</strong> Once you start a timer or add a task, your daily focus totals and task list are saved only in your own browser's <code>localStorage</code> (<code>pomowedge_state_v1</code>).</li>
         <li><strong>Shared setup links:</strong> Clicking <em>Share setup</em> encodes only numeric timer settings (focus minutes, breaks, rounds, sound mode) into the URL fragment (<code>#s=...</code>), never your tasks.</li>
         <li><strong>Minimal aggregate page views:</strong> Pomowedge uses cookieless Vercel Web Analytics to count aggregate page views without tracking personal profiles or cross-site behavior.</li>

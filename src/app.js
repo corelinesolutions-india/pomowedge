@@ -77,7 +77,33 @@ function initToolApp() {
   // Check hash setup first (never overwrites saved state)
   const hashResult = decodeSetupHash(window.location.hash);
   let isSharedSetup = Boolean(hashResult.ok && hashResult.config);
-  let config = isSharedSetup ? normalizeConfig(hashResult.config) : { ...pageConfig };
+  const setupKey = "pomowedge_setup_v1:" + window.location.pathname;
+  const defaults = document.getElementById("btn-defaults");
+  function readSetup() {
+    try {
+      return decodeSetupHash(localStorage.getItem(setupKey)).config;
+    } catch {
+      return null;
+    }
+  }
+  const saved = !isSharedSetup && hashResult.ok && readSetup();
+  let config = isSharedSetup ? normalizeConfig(hashResult.config) : saved || { ...pageConfig };
+  if (defaults) defaults.hidden = !saved;
+
+  function saveSetup() {
+    if (isSharedSetup) return;
+    const value = encodeSetupHash(config);
+    const clear = value === encodeSetupHash(pageConfig);
+    if (defaults) defaults.hidden = clear;
+    try {
+      if (clear) localStorage.removeItem(setupKey);
+      else localStorage.setItem(setupKey, value);
+      showStatus(clear ? "Page defaults restored." : "Setup saved on this device.");
+    } catch {
+      showStatus("Storage unavailable. Changes apply to this visit only.", true);
+    }
+  }
+  defaults?.addEventListener("click", () => applyConfig(pageConfig));
 
   // Read-only restore of daily stats & tasks (zero writes on untouched load)
   const stored = readStoredState();
@@ -113,7 +139,6 @@ function initToolApp() {
   let remainingMs = phaseDurationMs(phase, config);
   let rafId = null;
   let wakeLock = null;
-  let hasActiveInteraction = false;
 
   const audio = createAudioEngine();
 
@@ -151,8 +176,7 @@ function initToolApp() {
     if (isSharedSetup) return;
     writeStoredState({
       dailyStats,
-      tasks,
-      lastConfig: config
+      tasks
     });
   }
 
@@ -322,7 +346,6 @@ function initToolApp() {
       toggleBtn.textContent = task.done ? "Done" : "To do";
       toggleBtn.addEventListener("click", () => {
         task.done = !task.done;
-        hasActiveInteraction = true;
         persistUserState();
         renderTasks();
       });
@@ -338,7 +361,6 @@ function initToolApp() {
       delBtn.textContent = "Remove";
       delBtn.addEventListener("click", () => {
         tasks = tasks.filter((t) => t.id !== task.id);
-        hasActiveInteraction = true;
         persistUserState();
         renderTasks();
       });
@@ -371,7 +393,6 @@ function initToolApp() {
       dailyStats.roundsDone += 1;
       dailyStats.focusMinutes += next.completedFocusMinutes;
       if (dailyStats.streakDays === 0) dailyStats.streakDays = 1;
-      hasActiveInteraction = true;
       persistUserState();
     }
 
@@ -406,7 +427,6 @@ function initToolApp() {
       remainingMs = phaseDurationMs(phase, config);
     }
     running = true;
-    hasActiveInteraction = true;
     endTimeMs = Date.now() + remainingMs;
     persistUserState();
     acquireWakeLock();
@@ -443,9 +463,7 @@ function initToolApp() {
     phase = "focus";
     round = 1;
     remainingMs = phaseDurationMs(phase, config);
-    if (hasActiveInteraction) {
-      persistUserState();
-    }
+    saveSetup();
     render();
   }
 
@@ -496,7 +514,7 @@ function initToolApp() {
         endTimeMs = Math.max(Date.now() + 1000, endTimeMs - 5 * 60 * 1000);
         remainingMs = computeRemainingMs(endTimeMs, Date.now());
       }
-      if (hasActiveInteraction) persistUserState();
+      saveSetup();
       render();
     });
   }
@@ -513,7 +531,7 @@ function initToolApp() {
         endTimeMs += 5 * 60 * 1000;
         remainingMs = computeRemainingMs(endTimeMs, Date.now());
       }
-      if (hasActiveInteraction) persistUserState();
+      saveSetup();
       render();
     });
   }
@@ -523,7 +541,7 @@ function initToolApp() {
       const mode = btn.dataset.soundMode || "off";
       config = normalizeConfig({ ...config, sound: mode });
       audio.setAmbient(mode);
-      if (hasActiveInteraction) persistUserState();
+      saveSetup();
       render();
     });
   });
@@ -545,7 +563,7 @@ function initToolApp() {
     btnChime.addEventListener("click", () => {
       config = normalizeConfig({ ...config, chime: !config.chime });
       if (config.chime) audio.playChime();
-      if (hasActiveInteraction) persistUserState();
+      saveSetup();
       render();
     });
   }
@@ -553,7 +571,7 @@ function initToolApp() {
   if (btnAuto) {
     btnAuto.addEventListener("click", () => {
       config = normalizeConfig({ ...config, autoAdvance: !config.autoAdvance });
-      if (hasActiveInteraction) persistUserState();
+      saveSetup();
       render();
     });
   }
@@ -598,7 +616,6 @@ function initToolApp() {
         done: false
       });
       taskInput.value = "";
-      hasActiveInteraction = true;
       persistUserState();
       renderTasks();
     });
@@ -623,6 +640,11 @@ function initToolApp() {
 
   window.addEventListener("hashchange", () => {
     const res = decodeSetupHash(window.location.hash);
+    if (res.ok && !res.config) {
+      if (isSharedSetup) window.location.reload();
+      return;
+    }
+    if (defaults) defaults.hidden = true;
     if (!res.ok && res.error) {
       isSharedSetup = false;
       running = false;
@@ -651,6 +673,8 @@ function initToolApp() {
   // Initial status message for shared/damaged hash
   if (!hashResult.ok && hashResult.error) {
     showStatus(hashResult.error, true);
+  } else if (saved) {
+    showStatus("Restored your saved setup on this device.");
   } else if (isSharedSetup) {
     showStatus("Loaded shared setup — your saved settings are untouched.");
   }
