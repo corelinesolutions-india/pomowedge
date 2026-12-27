@@ -1,4 +1,4 @@
-const CACHE_NAME = "pomowedge-v4-20261228";
+const CACHE_NAME = "pomowedge-v5-20261228";
 const PRECACHE = [
   "/",
   "/study-timer",
@@ -27,7 +27,7 @@ const PRECACHE = [
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE)).then(() => self.skipWaiting())
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE.map(url => new Request(url, { cache: "reload" })))).then(() => self.skipWaiting())
   );
 });
 

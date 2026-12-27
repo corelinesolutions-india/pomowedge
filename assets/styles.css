@@ -210,7 +210,6 @@ a:hover {
     display: flex;
     width: auto;
     padding: 0;
-    gap: 6px;
   }
   .site-nav a {
     background: transparent;
