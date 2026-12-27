@@ -77,7 +77,7 @@ export function renderFocusSummaryCanvas(summary) {
   // Stat blocks
   const stats = [
     { label: "Focus Minutes", value: `${focusMinutes}m` },
-    { label: "Rounds Completed", value: `${roundsDone}` },
+    { label: "Rounds Done", value: `${roundsDone}` },
     { label: "Tasks Checked", value: totalTasks > 0 ? `${tasksDone}/${totalTasks}` : `${tasksDone}` }
   ];
 
@@ -165,7 +165,7 @@ export function renderFocusSummaryCanvas(summary) {
   ctx.textAlign = "left";
 
   // Bezel bottom label
-  ctx.fillStyle = "#C7D1CE";
+  ctx.fillStyle = "#43504C";
   ctx.font = "600 16px 'Manrope', sans-serif";
   ctx.textAlign = "center";
   ctx.fillText("POMOWEDGE", cx, by + bSize + 36);

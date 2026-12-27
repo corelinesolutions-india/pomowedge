@@ -211,12 +211,13 @@ function escapeHtml(str) {
 }
 
 function renderTicksSvg() {
-  const cx = 160, cy = 160, outerR = 128;
+  const cx = 160, cy = 160;
   let out = "";
   for (let i = 0; i < 12; i++) {
     const a = (i / 12) * Math.PI * 2 - Math.PI / 2;
     const isMajor = i % 3 === 0;
-    const innerR = isMajor ? 116 : 120;
+    const innerR = isMajor ? 113 : 119;
+    const outerR = isMajor ? 123 : 127;
     const x1 = (cx + Math.cos(a) * innerR).toFixed(2);
     const y1 = (cy + Math.sin(a) * innerR).toFixed(2);
     const x2 = (cx + Math.cos(a) * outerR).toFixed(2);
@@ -441,10 +442,10 @@ ${renderHeader(pathUrl)}
             <circle cx="160" cy="160" r="150" fill="#FBF9F4" stroke="#B8C3BF" stroke-width="2"/>
             <path id="wedge-arc" d="" fill="#D9381E"/>
             ${renderTicksSvg()}
-            <text id="dial-num-top" x="160" y="29" text-anchor="middle" fill="#18201E" font-family="Rubik, sans-serif" font-weight="700" font-size="18">0</text>
-            <text id="dial-num-right" x="294" y="166" text-anchor="middle" fill="#18201E" font-family="Rubik, sans-serif" font-weight="700" font-size="18">15</text>
+            <text id="dial-num-top" x="160" y="27" text-anchor="middle" fill="#18201E" font-family="Rubik, sans-serif" font-weight="700" font-size="18">0</text>
+            <text id="dial-num-right" x="297" y="166" text-anchor="middle" fill="#18201E" font-family="Rubik, sans-serif" font-weight="700" font-size="18">15</text>
             <text id="dial-num-bottom" x="160" y="305" text-anchor="middle" fill="#18201E" font-family="Rubik, sans-serif" font-weight="700" font-size="18">30</text>
-            <text id="dial-num-left" x="26" y="166" text-anchor="middle" fill="#18201E" font-family="Rubik, sans-serif" font-weight="700" font-size="18">45</text>
+            <text id="dial-num-left" x="23" y="166" text-anchor="middle" fill="#18201E" font-family="Rubik, sans-serif" font-weight="700" font-size="18">45</text>
           </svg>
           <div class="dial-center-overlay">
             <div class="dial-hub">

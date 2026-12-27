@@ -76,7 +76,7 @@ function initToolApp() {
 
   // Check hash setup first (never overwrites saved state)
   const hashResult = decodeSetupHash(window.location.hash);
-  const isSharedSetup = Boolean(hashResult.ok && hashResult.config);
+  let isSharedSetup = Boolean(hashResult.ok && hashResult.config);
   let config = isSharedSetup ? normalizeConfig(hashResult.config) : { ...pageConfig };
 
   // Read-only restore of daily stats & tasks (zero writes on untouched load)
@@ -618,6 +618,33 @@ function initToolApp() {
     } else if (e.key === "s" || e.key === "S") {
       e.preventDefault();
       completeCurrentPhase(true);
+    }
+  });
+
+  window.addEventListener("hashchange", () => {
+    const res = decodeSetupHash(window.location.hash);
+    if (!res.ok && res.error) {
+      isSharedSetup = false;
+      running = false;
+      stopLoop();
+      releaseWakeLock();
+      config = { ...pageConfig };
+      phase = "focus";
+      round = 1;
+      remainingMs = phaseDurationMs(phase, config);
+      showStatus(res.error, true);
+      render();
+    } else if (res.ok && res.config) {
+      isSharedSetup = true;
+      running = false;
+      stopLoop();
+      releaseWakeLock();
+      config = normalizeConfig(res.config);
+      phase = "focus";
+      round = 1;
+      remainingMs = phaseDurationMs(phase, config);
+      showStatus("Loaded shared setup — your saved settings are untouched.");
+      render();
     }
   });
 
